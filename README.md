@@ -89,3 +89,13 @@ Please refer to the upstream repositories for the full list of sources, scholars
 Code/schema in this repo (the README, directory layout): MIT.
 
 Underlying Islamic text content: governed by upstream sources' terms — predominantly public-domain classical works and freely redistributable translations. If you are a rights holder and believe any content should not be mirrored, please open an issue.
+
+### `similar/`
+
+Pre-computed similar-verse indexes used by the Quran reader. Each file maps a `verse_key` (e.g. `2:255`) to a list of up to 10 neighbors.
+
+- `similar/semantic.json` — top-10 neighbors by semantic meaning. Generated with `intfloat/multilingual-e5-small` sentence embeddings over a concatenation of 4 English translations (Yusuf Ali, Pickthall, Hilali & Khan, Taqi Usmani). `sim` is cosine similarity in the [0, 1] range.
+- `similar/roots.json` — top-10 neighbors by shared Arabic roots. Built from the Quranic Arabic Corpus morphology (Kais Dukes, University of Leeds, v0.4). `sim` is IDF-weighted Jaccard overlap on trilateral roots; `shared_roots` lists up to 4 of the overlapping roots as Buckwalter transliteration (e.g. `rHm` = ر ح م).
+
+Typical usage pattern is to fetch both files once, then merge their neighbor sets per verse.
+
